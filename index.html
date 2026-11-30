@@ -8,7 +8,13 @@
 <meta name="theme-color" content="#efe6d6">
 <meta property="og:title" content="Ronu Lalit — Dil ka dard, full bass mein">
 <meta property="og:description" content="Free, ad-free Indian music app. Synced lyrics, real equalizer, Song Snap and Stand Mode.">
-<meta property="og:image" content="assets/snap-aura.webp">
+<meta property="og:image" content="https://atharvabalujadhav21052007-ux.github.io/ronulalit/assets/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://atharvabalujadhav21052007-ux.github.io/ronulalit/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://atharvabalujadhav21052007-ux.github.io/ronulalit/assets/og-image.png">
+<link rel="apple-touch-icon" href="assets/app-icon.png">
 <link rel="icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -191,6 +197,26 @@ details p{margin:12px 0 0 56px;color:var(--ink2);max-width:640px}
 footer{border-top:2px solid var(--ink);padding:40px 0 60px}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;color:var(--muted)}
 
+.dock{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:none;align-items:center;gap:12px;padding:10px 10px 10px 14px;border-radius:18px;background:var(--ink);color:var(--cream);box-shadow:0 18px 40px -12px rgba(0,0,0,.5);transform:translateY(140%);transition:transform .45s cubic-bezier(.2,.9,.2,1)}
+.dock.on{transform:none}
+.dock img{width:38px;height:38px;border-radius:10px}
+.dock div{flex:1;line-height:1.2}
+.dock b{display:block;font:600 15px/1.2 Inter}
+.dock small{font-size:12px;opacity:.7}
+.dock a{background:var(--genda);color:var(--ink);font-weight:600;text-decoration:none;padding:11px 16px;border-radius:12px;white-space:nowrap}
+.qr{display:flex;gap:16px;align-items:center;margin-top:28px;padding:14px;border:1.5px dashed rgba(27,22,19,.35);border-radius:16px;width:fit-content}
+.qr canvas,.qr img{width:104px;height:104px;image-rendering:pixelated;background:#fff;padding:6px;border-radius:8px}
+.qr p{font-size:14.5px;color:var(--ink2);max-width:220px}
+.jam{background:var(--genda);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.jam .phones{display:flex;gap:10px;align-items:flex-end;justify-content:center;flex-wrap:wrap}
+.jam .ph{width:46px;height:88px;border-radius:10px;background:var(--ink);position:relative;animation:bob 1.2s ease-in-out infinite}
+.jam .ph::after{content:"";position:absolute;inset:8px 6px 14px;border-radius:5px;background:var(--sindoor)}
+.jam .ph.host{width:62px;height:118px}
+.jam .ph.host::after{background:var(--cream)}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.soon{display:inline-block;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;background:var(--ink);color:var(--genda);padding:6px 10px;border-radius:999px}
+@media (max-width:960px){.dock{display:flex}.qr{display:none}}
+
 /* Reveal */
 .r{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.9,.2,1)}
 .r.in{opacity:1;transform:none}
@@ -242,7 +268,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
   <div class="wrap">
     <a class="logo" href="#"><img src="assets/app-icon.png" alt="">Ronu Lalit</a>
     <nav class="links mono">
-      <a href="#tracks">Tracklist</a><a href="#snap">Song Snap</a><a href="#stand">Stand Mode</a><a href="#faq">FAQ</a>
+      <a href="#tracks">Tracklist</a><a href="#snap">Song Snap</a><a href="#stand">Stand Mode</a><a href="#jam">Jam</a><a href="#faq">FAQ</a>
     </nav>
     <a class="btn btn-line" href="#download">↓ <span>Download</span></a>
   </div>
@@ -320,6 +346,21 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
   </div>
 </section>
 
+<section class="jam" id="jam">
+  <div class="wrap sec-head" style="margin-bottom:0;align-items:center">
+    <div>
+      <span class="soon r">Jald aa raha hai</span>
+      <h2 class="r" style="margin-top:16px">Jam:<br><em style="color:var(--ink)">ek gaana, das phone.</em></h2>
+      <p class="r" style="margin-top:18px;color:var(--ink)">Speaker nahi hai? Koi baat nahi. Ek phone host banega, baaki sab phones pe wahi gaana ek saath bajega. Ek hi WiFi ya hotspot pe, bilkul sync mein.</p>
+    </div>
+    <div class="phones r" aria-hidden="true">
+      <div class="ph" style="animation-delay:.1s"></div><div class="ph" style="animation-delay:.2s"></div>
+      <div class="ph host"></div>
+      <div class="ph" style="animation-delay:.2s"></div><div class="ph" style="animation-delay:.1s"></div>
+    </div>
+  </div>
+</section>
+
 <section id="ronu" style="padding-top:40px">
   <div class="wrap ronu">
     <div class="art r"><img src="assets/ronu-mascot.webp" alt="Ronu, the mascot: crying, headphones on, guitar in hand" loading="lazy"></div>
@@ -349,6 +390,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
           <a class="btn btn-ink" href="https://github.com/atharvabalujadhav21052007-ux/ronu-lalit-releases/releases/latest/download/RonuLalit.apk">↓ Download APK</a>
           <a href="https://github.com/atharvabalujadhav21052007-ux/ronu-lalit-releases/releases" target="_blank" rel="noopener" style="font-weight:600;text-underline-offset:5px">Purane versions</a>
         </div>
+        <div class="qr"><div id="qr"></div><p>Laptop pe ho? Phone ke camera se scan karo, seedha download.</p></div>
         <div class="steps">
           <div><b>01</b>Upar ke button se APK download karo.</div>
           <div><b>02</b>File kholo. Android poochhe toh "Install unknown apps" allow karo.</div>
@@ -366,6 +408,12 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
   </div>
 </section>
 </main>
+
+<div class="dock" id="dock" aria-label="Download Ronu Lalit">
+  <img src="assets/app-icon.png" alt="">
+  <div><b>Ronu Lalit</b><small>Free · No ads · Android</small></div>
+  <a href="https://github.com/atharvabalujadhav21052007-ux/ronu-lalit-releases/releases/latest/download/RonuLalit.apk">Download</a>
+</div>
 
 <footer>
   <div class="wrap">
@@ -405,7 +453,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
   document.getElementById('band').innerHTML = band.concat(band).map(t => `<span class="${/[ऀ-ॿ]/.test(t) ? 'hi' : ''}">${t}</span>`).join('');
 
   const tracks = [
-    ['Tumhare Liye', 'Home feed jo seekhta hai tum kya chalate ho, kya skip karte ho. Subah alag, raat ko alag.', '3:12'],
+    ['Tumhare Liye', 'Har user ke liye alag. Jo pura sunte ho woh aage, jo skip karte ho woh gayab. Ek gaana chalao, uske baad usi jaisa station.', '3:12'],
     ['Lyrics, saath saath', 'Line-by-line synced lyrics, Hindi, Punjabi aur English mein. Gaate raho.', '4:05'],
     ['Bass wala Equalizer', 'Apna sound engine. Bass, Dard Max, Vocal, Raat mode, Party, ya khud tune karo. Bina phate.', '3:48'],
     ['Poori playlist import', 'Playlist ka link daalo, saare gaane aa jaate hain. Sirf pehle sau nahi, sab.', '2:59'],
@@ -433,7 +481,30 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
   document.querySelectorAll('.r').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 60 + 'ms'; io.observe(el); });
 
   document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // Mobile: show the download bar once the hero button scrolls away (hide near the ticket).
+  const dock = document.getElementById('dock');
+  const heroCta = document.querySelector('.hero .btn-ink');
+  const ticket = document.getElementById('download');
+  const sync = () => {
+    const heroGone = heroCta.getBoundingClientRect().bottom < 0;
+    const t = ticket.getBoundingClientRect();
+    const ticketIn = t.top < innerHeight && t.bottom > 0;
+    dock.classList.toggle('on', heroGone && !ticketIn);
+  };
+  addEventListener('scroll', sync, { passive: true }); addEventListener('resize', sync); sync();
 })();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" defer></script>
+<script>
+addEventListener('load', () => {
+  const box = document.getElementById('qr');
+  if (!window.qrcode || !box) { box?.closest('.qr')?.remove(); return; }
+  const q = qrcode(0, 'M');
+  q.addData('https://github.com/atharvabalujadhav21052007-ux/ronu-lalit-releases/releases/latest/download/RonuLalit.apk');
+  q.make();
+  box.innerHTML = q.createImgTag(4, 0);
+});
 </script>
 </body>
 </html>
