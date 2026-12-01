@@ -8,12 +8,12 @@
 <meta name="theme-color" content="#0b0b0d">
 <meta property="og:title" content="Ronu Lalit — The free music app with full bass">
 <meta property="og:description" content="Free and ad-free. Recommendations made for you, synced lyrics, a real equalizer, Song Snap and Stand Mode.">
-<meta property="og:image" content="https://atharvabalujadhav21052007-ux.github.io/ronulalit/assets/og-image.png">
+<meta property="og:image" content="https://ronu-lalit.vercel.app/assets/og-image.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:url" content="https://atharvabalujadhav21052007-ux.github.io/ronulalit/">
+<meta property="og:url" content="https://ronu-lalit.vercel.app/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://atharvabalujadhav21052007-ux.github.io/ronulalit/assets/og-image.png">
+<meta name="twitter:image" content="https://ronu-lalit.vercel.app/assets/og-image.png">
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/app-icon.png">
 <link rel="preload" href="fonts/inter_display_bold.ttf" as="font" type="font/ttf" crossorigin>
@@ -201,6 +201,63 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 .dock small{font-size:12.5px;color:var(--t2)}
 .dock .btn{height:44px;padding:0 18px;font-size:15px}
 
+/* Hero: wall of real app screens behind the headline */
+.hero{position:relative;overflow:hidden;min-height:100svh;display:grid;place-items:center;text-align:center;padding:130px 0 90px}
+.hero .wrap{display:block;position:relative;z-index:1}
+.hero .copy{max-width:900px}
+.hero h1{font-size:clamp(56px,9vw,124px)}
+.hero p.lead{margin-inline:auto}
+.hero .cta,.hero .chips{justify-content:center}
+.wall{position:absolute;left:-12%;right:-12%;top:-30%;bottom:-30%;display:grid;grid-template-columns:repeat(6,1fr);gap:22px;transform:rotate(-12deg);pointer-events:none}
+.wall .col{display:flex;flex-direction:column;gap:22px;animation:wallUp 70s linear infinite;will-change:transform}
+.wall .col:nth-child(even){animation-name:wallDown;animation-duration:85s}
+.wall img{width:100%;aspect-ratio:600/1262;object-fit:cover;object-position:top;border-radius:30px;box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+@keyframes wallUp{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+@keyframes wallDown{from{transform:translateY(-50%)}to{transform:translateY(0)}}
+.veil{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 48%,rgba(11,11,13,.62),rgba(11,11,13,.9) 70%,#0b0b0d),linear-gradient(transparent 70%,#0b0b0d)}
+.hero .mini{position:relative;left:auto;bottom:auto;margin:40px auto 0;transform:none;animation:none;width:340px}
+.hero .mini.in{animation:hoverFlat 6s ease-in-out infinite}
+@keyframes hoverFlat{50%{transform:translateY(-6px)}}
+
+/* Story tour */
+@property --smood{syntax:'<color>';inherits:true;initial-value:#8b5cf6}
+.story{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:#0b0b0d;opacity:0;transition:opacity .35s ease,--smood .8s ease;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.story[hidden]{display:none}
+.story.open{opacity:1}
+.story-bg{position:absolute;inset:0;background:radial-gradient(70vmax 60vmax at 25% 15%,color-mix(in srgb,var(--smood) 55%,transparent),transparent 70%),radial-gradient(60vmax 50vmax at 85% 95%,color-mix(in srgb,var(--smood) 35%,transparent),transparent 70%)}
+.bars{position:absolute;top:max(16px,env(safe-area-inset-top));left:16px;right:76px;display:flex;gap:6px;z-index:4}
+.bars i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.22);overflow:hidden}
+.bars i b{display:block;height:100%;width:0;background:#fff;border-radius:3px}
+.sx{position:absolute;top:max(8px,calc(env(safe-area-inset-top) - 8px));right:14px;z-index:5;width:46px;height:46px;border-radius:50%;color:var(--text);display:grid;place-items:center;cursor:pointer}
+.sx svg{width:20px;height:20px}
+.sbody{position:relative;z-index:1;display:flex;align-items:center;gap:64px;padding:64px 28px 40px;max-width:1000px}
+.story .sdev{width:min(310px,62vw,calc(72svh * .475));flex:none}
+.sdev .screen img{opacity:0;transform:scale(1.05);transition:opacity .5s ease,transform .7s cubic-bezier(.2,.9,.2,1)}
+.sdev .screen img.on{opacity:1;transform:none}
+.scap{max-width:400px}
+.scap .k{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.scap h3{font-size:clamp(30px,4vw,48px);margin:12px 0 14px}
+.scap p{color:var(--t2);font-size:18px}
+.scap .anim{animation:capIn .5s cubic-bezier(.2,.9,.2,1)}
+@keyframes capIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.sctl{display:flex;gap:10px;align-items:center;margin-top:24px;position:relative;z-index:3}
+.sctl .hint{font-size:13px;color:var(--t3)}
+.snav{position:absolute;top:0;bottom:0;width:34%;z-index:2;background:none;border:0;cursor:pointer}
+.snav.prev{left:0;cursor:w-resize}.snav.next{right:0;cursor:e-resize}
+@media (max-width:760px){
+  .sbody{flex-direction:column;gap:22px;text-align:center;padding:62px 22px 28px}
+  .story .sdev{width:min(240px,56vw,calc(50svh * .475));border-radius:32px;padding:8px}
+  .story .sdev .screen{border-radius:25px}
+  .scap h3{font-size:28px;margin:8px 0 8px}
+  .scap p{font-size:15.5px}
+  .sctl{justify-content:center}
+  .wall{grid-template-columns:repeat(3,1fr);left:-30%;right:-30%;gap:14px}
+  .wall .col{gap:14px}
+  .wall .col:nth-child(n+4){display:none}
+  .wall img{border-radius:20px}
+}
+@media (prefers-reduced-motion:reduce){.wall .col{animation:none}}
+
 .r{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.9,.2,1)}
 .r.in{opacity:1;transform:none}
 
@@ -246,31 +303,28 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 
 <nav class="top glass" aria-label="Main">
   <a class="logo" href="#"><img src="assets/app-icon.png" alt="">Ronu Lalit</a>
-  <div class="links"><a href="#tour">App tour</a><a href="#glass">Liquid Glass</a><a href="#ronu">Ronu</a><a href="#faq">FAQ</a></div>
+  <div class="links"><a href="#tour" data-tour>App tour</a><a href="#glass">Liquid Glass</a><a href="#ronu">Ronu</a><a href="#faq">FAQ</a></div>
   <a class="btn btn-accent" href="#download">Download</a>
 </nav>
 
 <main>
 <header class="hero">
-  <div class="wrap">
-    <div class="copy">
-      <span class="badge glass r"><img src="assets/app-icon.png" alt="">New for Android · 100% free · No ads</span>
-      <h1 class="r">Feel every beat.<br><em>Full bass.</em></h1>
-      <p class="lead r">Ronu Lalit is the music app that gets you. Millions of songs with zero ads, a home screen that learns your taste, synced lyrics, a real equalizer and a Liquid Glass design you have to see.</p>
-      <div class="cta r">
-        <a class="btn btn-accent" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg>Download APK</a>
-        <a class="btn btn-glass glass" href="#tour">Take the tour</a>
-      </div>
-      <div class="chips r"><span class="chip">No ads, ever</span><span class="chip">No subscription</span><span class="chip">Made in India</span></div>
+  <div class="wall" aria-hidden="true"><div class="col"><img src="assets/tour-home.webp" alt=""><img src="assets/tour-player.webp" alt=""><img src="assets/tour-lyrics.webp" alt=""><img src="assets/tour-snap.webp" alt=""><img src="assets/tour-home.webp" alt=""><img src="assets/tour-player.webp" alt=""><img src="assets/tour-lyrics.webp" alt=""><img src="assets/tour-snap.webp" alt=""></div><div class="col"><img src="assets/tour-snap.webp" alt=""><img src="assets/tour-station.webp" alt=""><img src="assets/tour-eq.webp" alt=""><img src="assets/tour-stand.webp" alt=""><img src="assets/tour-snap.webp" alt=""><img src="assets/tour-station.webp" alt=""><img src="assets/tour-eq.webp" alt=""><img src="assets/tour-stand.webp" alt=""></div><div class="col"><img src="assets/tour-stand.webp" alt=""><img src="assets/tour-jam.webp" alt=""><img src="assets/tour-home.webp" alt=""><img src="assets/tour-player.webp" alt=""><img src="assets/tour-stand.webp" alt=""><img src="assets/tour-jam.webp" alt=""><img src="assets/tour-home.webp" alt=""><img src="assets/tour-player.webp" alt=""></div><div class="col"><img src="assets/tour-player.webp" alt=""><img src="assets/tour-lyrics.webp" alt=""><img src="assets/tour-snap.webp" alt=""><img src="assets/tour-station.webp" alt=""><img src="assets/tour-player.webp" alt=""><img src="assets/tour-lyrics.webp" alt=""><img src="assets/tour-snap.webp" alt=""><img src="assets/tour-station.webp" alt=""></div><div class="col"><img src="assets/tour-station.webp" alt=""><img src="assets/tour-eq.webp" alt=""><img src="assets/tour-stand.webp" alt=""><img src="assets/tour-jam.webp" alt=""><img src="assets/tour-station.webp" alt=""><img src="assets/tour-eq.webp" alt=""><img src="assets/tour-stand.webp" alt=""><img src="assets/tour-jam.webp" alt=""></div><div class="col"><img src="assets/tour-jam.webp" alt=""><img src="assets/tour-home.webp" alt=""><img src="assets/tour-player.webp" alt=""><img src="assets/tour-lyrics.webp" alt=""><img src="assets/tour-jam.webp" alt=""><img src="assets/tour-home.webp" alt=""><img src="assets/tour-player.webp" alt=""><img src="assets/tour-lyrics.webp" alt=""></div></div>
+  <div class="veil" aria-hidden="true"></div>
+  <div class="wrap copy">
+    <span class="badge glass r"><img src="assets/app-icon.png" alt="">New for Android · 100% free · No ads</span>
+    <h1 class="r">Feel every beat.<br><em>Full bass.</em></h1>
+    <p class="lead r">Ronu Lalit is the music app that gets you. Millions of songs with zero ads, a home screen that learns your taste, synced lyrics, a real equalizer and a Liquid Glass design you have to see.</p>
+    <div class="cta r">
+      <a class="btn btn-accent" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg>Download APK</a>
+      <a class="btn btn-glass glass" href="#tour" data-tour><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10-6.5a1 1 0 0 0 0-1.72l-10-6.5A1 1 0 0 0 8 5.5z"/></svg>Take the tour</a>
     </div>
-    <div class="stage r" aria-label="Ronu Lalit home screen">
-      <div class="device"><div class="screen"><img src="assets/tour-home.webp" alt="Ronu Lalit home screen"></div></div>
-      <div class="mini glass" id="mini">
-        <div class="disc"></div>
-        <div class="meta"><b>Apna Bana Le</b><small>Arijit Singh</small><div class="bar"><i></i></div></div>
-        <div class="eqb" aria-hidden="true"><i></i><i></i><i></i></div>
-        <button id="miniBtn" aria-label="Pause"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg></button>
-      </div>
+    <div class="chips r"><span class="chip">No ads, ever</span><span class="chip">No subscription</span><span class="chip">Made in India</span></div>
+    <div class="mini glass r" id="mini">
+      <div class="disc"></div>
+      <div class="meta"><b>Apna Bana Le</b><small>Arijit Singh</small><div class="bar"><i></i></div></div>
+      <div class="eqb" aria-hidden="true"><i></i><i></i><i></i></div>
+      <button id="miniBtn" aria-label="Pause"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg></button>
     </div>
   </div>
 </header>
@@ -363,6 +417,23 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 </section>
 </main>
 
+<div class="story" id="story" hidden role="dialog" aria-modal="true" aria-label="Ronu Lalit app tour">
+  <div class="story-bg"></div>
+  <div class="bars" id="sBars"></div>
+  <button class="sx glass" id="sClose" aria-label="Close tour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <div class="sbody">
+    <div class="device sdev"><div class="screen" id="sScreen"></div></div>
+    <div class="scap">
+      <span class="k" id="sK"></span>
+      <h3 id="sT"></h3>
+      <p id="sP"></p>
+      <div class="sctl" id="sCtl"></div>
+    </div>
+  </div>
+  <button class="snav prev" id="sPrev" aria-label="Previous screen"></button>
+  <button class="snav next" id="sNext" aria-label="Next screen"></button>
+</div>
+
 <div class="dock glass" id="dock">
   <img src="assets/app-icon.png" alt="">
   <div><b>Ronu Lalit</b><small>Free · No ads · Android</small></div>
@@ -446,6 +517,72 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
     const inTour = t.top < mid && t.bottom > mid;
     root.style.setProperty('--mood', inTour ? steps[best][1] : '#8b5cf6');
   };
+
+  /* Story tour */
+  const story = document.getElementById('story'), sBars = document.getElementById('sBars'), sScreen = document.getElementById('sScreen');
+  const sK = document.getElementById('sK'), sT = document.getElementById('sT'), sP = document.getElementById('sP'), sCtl = document.getElementById('sCtl');
+  const DUR = 4800;
+  sBars.innerHTML = steps.map(() => '<i><b></b></i>').join('');
+  sScreen.innerHTML = steps.map(st => `<img src="assets/tour-${st[0]}.webp" alt="${st[2]} screen">`).join('');
+  const barEls = [...sBars.children].map(e => e.firstChild), sImgs = [...sScreen.children];
+  let si = 0, prog = 0, last = 0, paused = false, raf = 0, opened = false, downAt = 0;
+  const showSlide = i => {
+    si = Math.max(0, Math.min(steps.length - 1, i)); prog = 0;
+    const st = steps[si];
+    story.style.setProperty('--smood', st[1]);
+    sImgs.forEach((e, k) => e.classList.toggle('on', k === si));
+    barEls.forEach((b, k) => b.style.width = k < si ? '100%' : '0%');
+    sK.textContent = `${String(si + 1).padStart(2, '0')} · ${st[2]}${st[6] ? ' · Coming soon' : ''}`;
+    sT.textContent = st[3]; sP.textContent = st[4];
+    const isLast = si === steps.length - 1;
+    sCtl.innerHTML = isLast
+      ? '<a class="btn btn-accent" href="#download" id="sDl">Download APK</a><button class="btn btn-glass glass" id="sAgain">Watch again</button>'
+      : '<span class="hint">Tap right for next · hold to pause</span>';
+    [sK, sT, sP, sCtl].forEach(e => { e.classList.remove('anim'); void e.offsetWidth; e.classList.add('anim'); });
+    if (isLast) {
+      document.getElementById('sDl').onclick = () => closeStory();
+      document.getElementById('sAgain').onclick = e => { e.stopPropagation(); showSlide(0); };
+    }
+  };
+  const tick = now => {
+    if (!opened) return;
+    const dt = last ? now - last : 0; last = now;
+    if (!paused && si < steps.length - 1) {
+      prog += dt / DUR; barEls[si].style.width = Math.min(100, prog * 100) + '%';
+      if (prog >= 1) showSlide(si + 1);
+    } else if (si === steps.length - 1) barEls[si].style.width = '100%';
+    raf = requestAnimationFrame(tick);
+  };
+  const openStory = i => {
+    opened = true; story.hidden = false; document.documentElement.style.overflow = 'hidden';
+    requestAnimationFrame(() => story.classList.add('open'));
+    showSlide(i || 0); last = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(tick);
+  };
+  const closeStory = () => {
+    opened = false; cancelAnimationFrame(raf); story.classList.remove('open');
+    document.documentElement.style.overflow = '';
+    setTimeout(() => { if (!opened) story.hidden = true; }, 350);
+  };
+  document.querySelectorAll('[data-tour]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openStory(0); }));
+  document.getElementById('sClose').addEventListener('click', closeStory);
+  // Tap = navigate, press-and-hold = pause (like stories)
+  const tapNav = dir => e => { if (performance.now() - downAt > 260) return; e.stopPropagation(); showSlide(si + dir); };
+  document.getElementById('sPrev').addEventListener('click', tapNav(-1));
+  document.getElementById('sNext').addEventListener('click', tapNav(1));
+  story.addEventListener('pointerdown', () => { downAt = performance.now(); paused = true; });
+  addEventListener('pointerup', () => { paused = false; });
+  let sx0 = null;
+  story.addEventListener('touchstart', e => { sx0 = e.touches[0].clientX; }, { passive: true });
+  story.addEventListener('touchend', e => {
+    if (sx0 === null) return; const dx = e.changedTouches[0].clientX - sx0; sx0 = null;
+    if (Math.abs(dx) > 50) { downAt = 0; showSlide(si + (dx < 0 ? 1 : -1)); }
+  });
+  addEventListener('keydown', e => {
+    if (!opened) return;
+    if (e.key === 'Escape') closeStory();
+    if (e.key === 'ArrowRight') showSlide(si + 1);
+    if (e.key === 'ArrowLeft') showSlide(si - 1);
+  });
 
   /* Glass lab: drag the tab bar over the artwork */
   const lab = document.getElementById('lab'), bar = document.getElementById('tabbar');
